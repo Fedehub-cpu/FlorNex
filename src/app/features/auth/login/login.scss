@@ -1,0 +1,426 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.login-container {
+  min-height: 100vh;
+  
+  // Desktop/Tablet: fondo con imagen de campo de lavanda
+  @include md {
+    @include flex-center;
+    padding: $spacing-3;
+    background-image: url('/images/campo-lavanda.jpg'); // Imagen local desde public
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(40, 30, 50, 0.6); // Overlay con tono lavanda
+      backdrop-filter: blur(2px);
+    }
+  }
+  
+  // Móvil: fondo de campo de lavanda
+  @include mobile-only {
+    background-image: url('/images/campo-lavanda.jpg'); // Imagen local desde public
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    
+    // Overlay oscuro sobre el fondo de lavanda
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(40, 30, 50, 0.65); // Overlay oscuro con tono lavanda/púrpura
+      backdrop-filter: blur(3px); // Difuminado
+      z-index: 0;
+    }
+    
+    // Asegurar que el contenido esté sobre el overlay
+    & > * {
+      position: relative;
+      z-index: 1;
+    }
+  }
+}
+
+// MÓVIL: Header negro con logo
+.mobile-header {
+  display: flex;
+  align-items: center;
+  padding: $spacing-3;
+  background: #000000;
+  justify-content: space-between;
+  gap: $spacing-2;
+  
+  @include md {
+    display: none; // Ocultar en tablet/desktop
+  }
+}
+
+.mobile-logo-icon {
+  font-size: 32px;
+  margin-top: -4px; // Subir el icono para alinearlo mejor visualmente con el texto
+}
+
+.mobile-logo-text {
+  font-size: 1.25rem;
+  font-weight: 600; // Semibold
+  color: $white;
+  margin: 0;
+  letter-spacing: -0.9px; // Ajuste negativo para más cercanía
+  font-family: 'Poppins', 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif; // Tipografía redondeada
+}
+
+// MÓVIL: Mensaje de bienvenida
+.mobile-welcome {
+  padding: $spacing-5 $spacing-3 $spacing-2; // Reducir padding inferior
+  text-align: center;
+  
+  @include md {
+    display: none; // Ocultar en tablet/desktop
+  }
+}
+
+.mobile-welcome-text {
+  font-size: 2rem; // Aumentar tamaño
+  font-weight: 500; // Peso medio (más elegante que bold)
+  font-family: 'Poppins', 'Segoe UI', 'Roboto', system-ui, sans-serif; // Tipografía redondeada
+  color: $white;
+  margin: 0;
+  line-height: 1.4; // Más espacioso
+  letter-spacing: 0.5px; // Espaciado entre letras para elegancia
+  padding: 0 $spacing-2; // Padding lateral para respiro
+}
+
+.mobile-divider {
+  width: 200px; // Línea más larga
+  height: 2px;
+  background: $white;
+  margin: $spacing-3 auto $spacing-2; // Reducir espacio inferior
+}
+
+.mobile-subtitle {
+  font-size: 1.5rem; // Tamaño mucho mayor
+  font-weight: $font-weight-semibold;
+  color: $white;
+  margin: $spacing-4 0 $spacing-1 0; // Más separación arriba, muy cerca de los inputs abajo
+  opacity: 0.95;
+}
+
+// MÓVIL: Formulario integrado en la pantalla
+.mobile-form-container {
+  flex: 1;
+  padding: 0 $spacing-3 $spacing-3; // Sin padding superior
+  display: flex;
+  flex-direction: column;
+  
+  @include md {
+    display: none; // Ocultar en tablet/desktop
+  }
+}
+
+// DESKTOP/TABLET: Card flotante mejorada
+.login-card {
+  display: none; // Ocultar en móvil
+  
+  @include md {
+    display: flex;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px; // Más compacta y elegante
+    background: rgba(255, 255, 255, 0.15); // Más transparente, estilo glassmorphism
+    backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 24px; // Bordes más redondeados
+    border: 1px solid rgba(255, 255, 255, 0.3); // Borde sutil
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    padding: $spacing-6;
+    flex-direction: column; // Cambiar a vertical
+    align-items: stretch;
+    gap: $spacing-4;
+    animation: fadeInUp 0.6s ease-out;
+  }
+  
+  @include lg {
+    max-width: 520px;
+    padding: $spacing-8;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 0;
+  
+  @include md {
+    text-align: center; // Centrado en desktop también
+  }
+}
+
+.logo {
+  @include flex-center;
+  margin-bottom: $spacing-3;
+  gap: $spacing-2;
+  flex-direction: row; // Logo horizontal en desktop
+  
+  @include md {
+    margin-bottom: $spacing-4;
+  }
+}
+
+.logo-icon {
+  font-size: 48px;
+  animation: pulse 2s ease-in-out infinite;
+  
+  @include md {
+    font-size: 56px; // Tamaño intermedio
+  }
+  
+  @include lg {
+    font-size: 64px;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.logo-text {
+  font-size: $font-size-2xl;
+  font-weight: 600;
+  font-family: 'Poppins', 'Segoe UI', 'Roboto', system-ui, sans-serif;
+  color: $white; // Blanco en desktop también
+  margin: 0;
+  letter-spacing: -0.5px;
+  
+  @include md {
+    font-size: 2.5rem; // 40px - tamaño elegante
+  }
+  
+  @include lg {
+    font-size: 3rem; // 48px
+  }
+}
+
+// Texto de bienvenida para desktop
+.desktop-welcome-text {
+  font-size: 1.75rem;
+  font-weight: 500;
+  font-family: 'Poppins', 'Segoe UI', 'Roboto', system-ui, sans-serif;
+  color: $white;
+  margin: $spacing-3 0 0 0;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+  
+  @include lg {
+    font-size: 2rem;
+  }
+}
+
+// Línea divisoria para desktop
+.desktop-divider {
+  width: 180px;
+  height: 2px;
+  background: $white;
+  margin: $spacing-3 auto $spacing-2;
+}
+
+// Subtítulo para desktop
+.desktop-subtitle {
+  font-size: 1.25rem;
+  font-weight: $font-weight-semibold;
+  font-family: 'Poppins', sans-serif;
+  color: $white;
+  margin: 0 0 $spacing-1 0;
+  opacity: 0.95;
+  
+  @include lg {
+    font-size: 1.375rem;
+  }
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  
+  @include md {
+    flex: 1;
+    gap: $spacing-4; // Más espacio entre elementos
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+}
+
+.form-label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-primary;
+  
+  @include mobile-only {
+    color: $white;
+    font-size: $font-size-base;
+  }
+  
+  @include md {
+    color: $white; // Blanco en desktop también
+    font-size: $font-size-base;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+// Inputs para móvil y desktop con estilo glassmorphism
+.input {
+  @include mobile-only {
+    background: rgba(255, 255, 255, 0.05); // Más transparente
+    border: 2px solid rgba(255, 255, 255, 0.8); // Bordes blancos
+    color: $white;
+    
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+    
+    &:focus {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: $white; // Borde blanco sólido al hacer foco
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+  }
+  
+  @include md {
+    background: rgba(255, 255, 255, 0.1); // Estilo glassmorphism
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: $white;
+    backdrop-filter: blur(10px);
+    
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+    
+    &:focus {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+      outline: none;
+    }
+  }
+}
+
+// Botón blanco con letras negras y borde negro
+.btn-primary {
+  @include mobile-only {
+    background-color: $white;
+    color: #000000;
+    font-weight: $font-weight-semibold;
+    border: 2px solid #000000; // Borde negro
+    
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.9);
+      border-color: #000000;
+    }
+    
+    &:active {
+      background-color: rgba(255, 255, 255, 0.95);
+      border-color: #000000;
+    }
+  }
+  
+  @include md {
+    background-color: $white;
+    color: #000000;
+    font-weight: $font-weight-semibold;
+    border: 2px solid #000000;
+    font-family: 'Poppins', sans-serif;
+    margin-top: $spacing-2;
+    
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.95);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: $spacing-2;
+}
+
+.forgot-password {
+  font-size: $font-size-sm;
+  color: $primary;
+  text-decoration: none;
+  transition: $transition-all;
+  
+  @include mobile-only {
+    color: $white;
+  }
+  
+  @include md {
+    color: $white; // Blanco en desktop también
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  &:hover {
+    color: $primary-dark;
+    text-decoration: underline;
+    
+    @include mobile-only {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    @include md {
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+}
+
+// Responsive móvil específico
+@include mobile-only {
+  .login-container {
+    padding: 0;
+  }
+  
+  .btn {
+    margin-top: $spacing-2;
+  }
+}
+
+
